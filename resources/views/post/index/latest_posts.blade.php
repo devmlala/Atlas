@@ -36,8 +36,10 @@
                         <!-- Image Column -->
                         <div class="col-12 col-md-5">
                             <div class="h-100 overflow-hidden">
-                                <img src="{{ $post->preview_image }}" class="img-fluid h-100 object-fit-cover"
-                                    alt="{{ $post->title }}" loading="lazy">
+                                @if($post->preview_image)
+                                    <img src="{{ asset('storage/' . $post->preview_image) }}" class="img-fluid h-100 object-fit-cover"
+                                        alt="{{ $post->title }}" loading="lazy">
+                                @endif
                             </div>
                         </div>
 

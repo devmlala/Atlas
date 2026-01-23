@@ -1,13 +1,13 @@
-@extends('layouts.wrapper-admin', ['title' => 'Add post'])
+@extends('layouts.wrapper-admin', ['title' => 'Adicionar Post'])
 
 @section('content')
-    <h1>Add post</h1>
+    <h1>Adicionar Post</h1>
 
     <form method="post" action="{{ route('admin.post.store') }}" enctype="multipart/form-data">
         @csrf
         <div class="card-body pl-0">
             <div class="form-group w-25">
-                <label>Post title</label>
+                <label>Título do Post</label>
                 <input type="text" class="form-control" name="title"
                        placeholder="Post title" value="{{ old('title') }}">
                 @error('title')
@@ -15,14 +15,14 @@
                 @enderror
             </div>
             <div class="form-group">
-                <label>Текст поста</label>
+                <label>Conteúdo do Post</label>
                 <textarea class="form-control" name="content" rows="6">{{ old('content') }}</textarea>
                 @error('content')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
             <div class="form-group w-50">
-                <label>Preview image</label>
+                <label>Imagem de Capa</label>
                 <div class="input-group">
                     <div class="custom-file">
                         <input type="file" class="custom-file-input" name="preview_image">
@@ -33,7 +33,7 @@
                 @enderror
             </div>
             <div class="form-group w-50">
-                <label>Main image</label>
+                <label>Imagem Principal</label>
                 <div class="input-group">
                     <div class="custom-file">
                         <input type="file" class="custom-file-input" name="main_image">
@@ -44,7 +44,7 @@
                 @enderror
             </div>
             <div class="form-group w-25">
-                <label>Select category</label>
+                <label>Selecione a Categoria</label>
                 <select class="form-control" name="category_id">
                     @foreach($categories as $category)
                         <option
@@ -59,7 +59,7 @@
             </div>
             <div class="col-12 col-sm-6">
                 <div class="form-group">
-                    <label>Select tags</label>
+                    <label>Selecione as Tags</label>
                     <div class="select2-purple">
                         <select class="select2" multiple="multiple" data-dropdown-css-class="select2-purple"
                                 style="width: 100%;" name="tag_ids[]">
@@ -75,6 +75,6 @@
                 @enderror
             </div>
         </div>
-        <input type="submit" class="btn btn-primary" value="Create post">
+        <input type="submit" class="btn btn-primary" value="Criar Post">
     </form>
 @endsection

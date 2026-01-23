@@ -19,10 +19,19 @@
         </div>
     </div>
 
+    <!-- Preview Image -->
+    @if($post->preview_image)
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <img src="{{ asset('storage/' . $post->preview_image) }}" alt="preview image" class="img-fluid w-100 rounded mb-5">
+        </div>
+    </div>
+    @endif
+
     <!-- Featured Image -->
     <div class="row">
         <div class="col-lg-10 mx-auto">
-            <img src="{{ $post->main_image }}" alt="featured image" class="img-fluid w-100 rounded mb-5">
+            <img src="{{ asset('storage/' . $post->main_image) }}" alt="featured image" class="img-fluid w-100 rounded mb-5">
         </div>
     </div>
 
@@ -39,6 +48,21 @@
             @foreach($post->tags as $tag)
                 <span class="badge bg-info text-wrap mb-2">{{ $tag->title }}</span>
             @endforeach
+        </div>
+    </div>
+
+    <!-- Author Section -->
+    <div class="row mt-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="p-4 bg-light rounded d-flex align-items-center gap-3">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-person-circle fs-1 text-secondary"></i>
+                </div>
+                <div>
+                    <h5 class="mb-1 fw-bold">{{ $post->user->name }}</h5>
+                    <p class="mb-0 text-muted">{{ $post->user->bio ?? 'Author' }}</p>
+                </div>
+            </div>
         </div>
     </div>
 

@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Admin\Tag;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Tag\UpdateRequest;
 use App\Models\Tag;
-use Illuminate\Contracts\View\Factory as ViewFactory;
+use Illuminate\Http\Request;
 
 class UpdateController extends Controller
 {
-    public function __invoke(UpdateRequest $request, Tag $tag, ViewFactory $view_factory)
+    public function __invoke(Request $request, Tag $tag)
     {
-        $data = $request->validated();
+        $data = $request->validate([
+            'title' => 'required|string',
+        ]);
         $tag->update($data);
-
-        return $view_factory->make('admin.tag.show', ['tag' => $tag]);
+        return redirect()->route('admin.tag.index');
     }
 }

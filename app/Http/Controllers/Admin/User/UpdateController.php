@@ -3,17 +3,20 @@
 namespace App\Http\Controllers\Admin\User;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\User\UpdateRequest;
 use App\Models\User;
-use Illuminate\Contracts\View\Factory as ViewFactory;
+use Illuminate\Http\Request;
 
 class UpdateController extends Controller
 {
-    public function __invoke(UpdateRequest $request, User $user, ViewFactory $view_factory)
+    public function __invoke(Request $request, User $user)
     {
-        $data = $request->validated();
+        $data = $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|string|email|unique:users,email,' . $user->id,
+            'role' => 'required|string',
+            'bio' => 'nullable|string',
+        ]);
         $user->update($data);
-
-        return $view_factory->make('admin.user.show', ['user' => $user]);
+        return redirect()->route('admin.user.index');
     }
 }

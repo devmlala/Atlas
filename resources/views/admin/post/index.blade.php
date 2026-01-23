@@ -1,15 +1,15 @@
-@extends('layouts.wrapper-admin', ['title' => 'Posts'])
+@extends('layouts.wrapper-admin', ['title' => 'Gerenciar Posts'])
 
 @section('content')
     <h2>Posts</h2>
 
-    <a href="{{ route('admin.post.create') }}" class="btn btn-primary">Add post</a>
+    <a href="{{ route('admin.post.create') }}" class="btn btn-primary">Adicionar Post</a>
 
     <table class="table table-hover mt-4">
         <thead>
         <tr>
             <th>ID</th>
-            <th>Post Title</th>
+            <th>Título</th>
             <th></th>
             <th></th>
             <th></th>
@@ -20,15 +20,15 @@
             <tr>
                 <td>{{ $post->id }}</td>
                 <td>{{ $post->title }}</td>
-                <td><a href="{{ route('admin.post.show', $post->id) }}">Info</a></td>
-                <td><a href="{{ route('admin.post.edit', $post->id) }}" class="text-success">Edit</a></td>
+                <td><a href="{{ route('admin.post.show', $post->id) }}">Ver</a></td>
+                <td><a href="{{ route('admin.post.edit', $post->id) }}" class="text-success" onclick="return confirm('Você tem certeza que deseja editar este post?')">Editar</a></td>
                 <td>
                     <form action="{{ route('admin.post.delete', $post->id)}}"
                           method="post">
                         @csrf
                         @method('delete')
-                        <button type="submit" class="border-0 bg-transparent">
-                            Delete
+                        <button type="submit" class="border-0 bg-transparent" onclick="return confirm('Você tem certeza que deseja excluir este post?')">
+                            Excluir
                         </button>
                     </form>
                 </td>

@@ -10,6 +10,6 @@ class EditController extends Controller
 {
     public function __invoke(Tag $tag, ViewFactory $view_factory)
     {
-        return $view_factory->make('admin.tag.edit', ['tag' => $tag]);
+        return $view_factory->make('admin.tag.edit', compact('tag'));
     }
 }

@@ -10,6 +10,6 @@ class ShowController extends Controller
 {
     public function __invoke(Category $category, ViewFactory $view_factory)
     {
-        return $view_factory->make('admin.category.show', ['category' => $category]);
+        return $view_factory->make('admin.category.show', compact('category'));
     }
 }

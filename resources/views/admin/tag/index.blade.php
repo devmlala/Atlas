@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-1 mb-3">
-                        <a href="{{ route('admin.tag.create') }}" class="btn btn-primary">Добавить</a>
+                        <a href="{{ route('admin.tag.create') }}" class="btn btn-primary">Adicionar</a>
                     </div>
                 </div>
                 <!-- /.row -->
@@ -32,10 +32,10 @@
                                     <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Название</th>
-                                        <th>Просмотр</th>
-                                        <th>Обновление</th>
-                                        <th>Удаление</th>
+                                        <th>Nome</th>
+                                        <th>Visualizar</th>
+                                        <th>Atualizar</th>
+                                        <th>Excluir</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -44,13 +44,13 @@
                                             <td>{{ $tag->id }}</td>
                                             <td>{{ $tag->title }}</td>
                                             <td><a href="{{ route('admin.tag.show', $tag->id) }}"><i class="far fa-eye"></i></a></td>
-                                            <td><a href="{{ route('admin.tag.edit', $tag->id) }}" class="text-success"><i class="fas fa-edit"></i></a></td>
+                                            <td><a href="{{ route('admin.tag.edit', $tag->id) }}" class="text-success" onclick="return confirm('Você tem certeza que deseja editar esta tag?')"><i class="fas fa-edit"></i></a></td>
                                             <td>
                                                 <form action="{{ route('admin.tag.delete', $tag->id)}}"
                                                       method="post">
                                                     @csrf
                                                     @method('delete')
-                                                    <button type="submit" class="border-0 bg-transparent">
+                                                    <button type="submit" class="border-0 bg-transparent" onclick="return confirm('Você tem certeza que deseja excluir esta tag?')">
                                                         <i class="far fa-trash-alt text-danger"></i>
                                                     </button>
                                                 </form>
@@ -66,11 +66,7 @@
                     </div>
                 </div>
                 <!-- /.row -->
-                <!-- /.content -->
             </div>
         </section>
     </div>
-
-
-
 @endsection

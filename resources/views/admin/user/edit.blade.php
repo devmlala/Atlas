@@ -7,7 +7,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Редактирование пользователя</h1>
+                        <h1 class="m-0">Editar Usuário</h1>
                     </div><!-- /.col -->
                 </div><!-- /.row -->
             </div><!-- /.container-fluid -->
@@ -24,40 +24,49 @@
                             @method('patch')
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите имя пользователя:</label>
+                                    <label>Nome:</label>
                                     <input type="text" class="form-control" name="name"
-                                           placeholder="Имя пользователя" value="{{ $user->name }}">
+                                           placeholder="Nome" value="{{ $user->name }}">
                                     @error('name')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">Este campo é obrigatório</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите электронную почту пользователя:</label>
+                                    <label>E-mail:</label>
                                     <input type="text" class="form-control" name="email"
-                                           placeholder="Email" value="{{ $user->email }}">
+                                           placeholder="E-mail" value="{{ $user->email }}">
                                     @error('email')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">Este campo é obrigatório</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите роль пользователя:</label>
+                                    <label>Selecione a Função:</label>
                                     <select name="role" class="form-control">
-                                        <option value="administrator" {{ $user->isAdministrator() ? 'selected' : '' }}>Администратор</option>
-                                        <option value="reader" {{ $user->isReader() ? 'selected' : '' }}>Читатель</option>
+                                        <option value="administrator" {{ $user->isAdministrator() ? 'selected' : '' }}>Administrador</option>
+                                        <option value="reader" {{ $user->isReader() ? 'selected' : '' }}>Leitor</option>
                                     </select>
                                     @error('role')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">Este campo é obrigatório</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="card-body pl-0">
+                                <div class="form-group">
+                                    <label>Biografia:</label>
+                                    <textarea class="form-control" name="bio" placeholder="Breve descrição do perfil">{{ $user->bio }}</textarea>
+                                    @error('bio')
+                                    <div class="text-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="form-group w-50">
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">
                             </div>
-                            <input type="submit" class="btn btn-primary" value="Обновить">
+                            <input type="submit" class="btn btn-primary" value="Atualizar">
                         </form>
                     </div>
                 </row>

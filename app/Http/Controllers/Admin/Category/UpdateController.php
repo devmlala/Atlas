@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Admin\Category;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Category\UpdateRequest;
 use App\Models\Category;
-use Illuminate\Contracts\View\Factory as ViewFactory;
+use Illuminate\Http\Request;
 
 class UpdateController extends Controller
 {
-    public function __invoke(UpdateRequest $request, Category $category, ViewFactory $view_factory)
+    public function __invoke(Request $request, Category $category)
     {
-        $data = $request->validated();
+        $data = $request->validate([
+            'title' => 'required|string',
+        ]);
         $category->update($data);
-
-        return $view_factory->make('admin.category.show', ['category' => $category]);
+        return redirect()->route('admin.category.index');
     }
 }

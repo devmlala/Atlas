@@ -5,7 +5,7 @@
             <div class="col-4 text-center">
                 <a class="blog-header-logo text-body-emphasis text-decoration-none" href="{{ route('main.index') }}"
                     style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.95rem;">
-                    My Personal Blog
+                    Atlas
                 </a>
             </div>
             <div class="col-4 d-flex justify-content-end align-items-center">

@@ -10,6 +10,6 @@ class ShowController extends Controller
 {
     public function __invoke(User $user, ViewFactory $view_factory)
     {
-        return $view_factory->make('admin.user.show', ['user' => $user]);
+        return $view_factory->make('admin.user.show', compact('user'));
     }
 }

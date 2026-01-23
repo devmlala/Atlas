@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
@@ -50,9 +51,12 @@ use Override;
  * @method static Builder|User withTrashed()
  * @method static Builder|User withoutTrashed()
  */
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable //implements MustVerifyEmail
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, SoftDeletes;
+
+    const ROLE_ADMIN = 'administrator';
+    const ROLE_READER = 'reader';
 
     /**
      * The attributes that are mass assignable.
@@ -64,6 +68,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'role',
+        'bio',
     ];
 
     /**
@@ -78,12 +83,12 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function isAdministrator(): bool
     {
-        return $this->role === 'administrator';
+        return $this->role === self::ROLE_ADMIN;
     }
 
     public function isReader()
     {
-        return $this->role === 'reader';
+        return $this->role === self::ROLE_READER;
     }
 
     public function likedPosts()
@@ -94,6 +99,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function comments()
     {
         return $this->hasMany(Comment::class, 'user_id', 'id');
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'user_id', 'id');
     }
 
     /**

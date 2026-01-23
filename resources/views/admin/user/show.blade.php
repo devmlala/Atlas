@@ -30,12 +30,20 @@
                                             <td>{{ $user->id }}</td>
                                         </tr>
                                         <tr>
-                                            <td>Имя</td>
+                                            <td>Nome</td>
                                             <td>{{ $user->name }}</td>
                                         </tr>
                                         <tr>
-                                            <td>Электронная почта</td>
+                                            <td>E-mail</td>
                                             <td>{{ $user->email }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Função</td>
+                                            <td>{{ $user->role }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Biografia</td>
+                                            <td>{{ $user->bio }}</td>
                                         </tr>
                                     </tbody>
                                 </table>

@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -18,11 +20,13 @@ use Illuminate\Support\Str;
  * @property string      $title
  * @property string      $slug
  * @property string      $content
+ * @property int|null    $user_id
  * @property string|null $preview_image
  * @property string|null $main_image
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property string|null $deleted_at
+ * @property Carbon|null $published_at
  * @property-read Collection<int, Category> $categories
  * @property-read int|null $categories_count
  * @property-read string $human_read_time
@@ -60,11 +64,19 @@ use Illuminate\Support\Str;
  */
 class Post extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'posts';
 
-    protected $guarded = false;
+    protected $fillable = [
+        'title',
+        'content',
+        'preview_image',
+        'main_image',
+        'published_at',
+        'user_id',
+        'slug',
+    ];
 
     protected $withCount = ['likedUsers'];
 
@@ -72,11 +84,27 @@ class Post extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',
+        'published_at' => 'datetime',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($post) {
+            if (empty($post->slug)) {
+                $post->slug = Str::slug($post->title);
+            }
+        });
+    }
 
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'post_tags', 'post_id', 'tag_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
     public function likedUsers(): BelongsToMany
@@ -91,7 +119,7 @@ class Post extends Model
 
     public function categories(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class, 'category_post', 'post_id', 'category_id');
     }
 
     public function shortBody($words = 20): string
@@ -109,7 +137,7 @@ class Post extends Model
     {
         return new Attribute(
             get: function ($value, $attributes): string {
-                $words   = Str::wordCount(strip_tags((string) $attributes['body']));
+                $words   = Str::wordCount(strip_tags((string) $attributes['content']));
                 $minutes = ceil($words / 200);
 
                 return $minutes . ' ' . str('min')->plural($minutes) . ', '

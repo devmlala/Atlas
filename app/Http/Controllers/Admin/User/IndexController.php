@@ -11,7 +11,6 @@ class IndexController extends Controller
     public function __invoke(ViewFactory $view_factory)
     {
         $users = User::all();
-
-        return $view_factory->make('admin.user.index', ['users' => $users]);
+        return $view_factory->make('admin.user.index', compact('users'));
     }
 }

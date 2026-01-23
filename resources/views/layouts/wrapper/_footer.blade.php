@@ -4,7 +4,7 @@
             <div class="row">
                 <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4">
                     <span class="fs-3 fw-bold text-white" style="font-family: 'Playfair Display', serif;">
-                        <strong>My Personal Blog</strong>
+                        <strong>Atlas</strong>
                     </span>
 
                     <div class="col-6 col-md-2 mb-4">
@@ -54,7 +54,7 @@
 
             <div class="border-top border-dark pt-4 mt-4 text-center">
                 <p class="text-secondary mb-0">
-                    © {{ date('Y') }} My Personal Blog.
+                    © {{ date('Y') }} Atlas. All rights reserved.
                 </p>
             </div>
         </div>

@@ -23,6 +23,11 @@ class PostService
                 $tagIds = $data['tag_ids'];
                 unset($data['tag_ids']);
             }
+            if (isset($data['category_id'])) {
+                $categoryId = $data['category_id'];
+                unset($data['category_id']);
+            }
+
             if (isset($data['preview_image'])) {
                 $data['preview_image'] = Storage::disk('public')->put('/images', $data['preview_image']);
             }
@@ -30,15 +35,20 @@ class PostService
                 $data['main_image'] = Storage::disk('public')->put('/images', $data['main_image']);
             }
 
-            // todo No needs to fix this
-            /** @phpstan-ignore-next-line */
-            $post = Post::firstOrCreate($data);
+            $data['user_id'] = auth()->id();
+            $data['published_at'] = now(); // Publica automaticamente ao criar
+
+            $post = Post::create($data);
 
             if (isset($tagIds)) {
                 $post->tags()->attach($tagIds);
             }
+            if (isset($categoryId)) {
+                $post->categories()->attach($categoryId);
+            }
+
             DB::commit();
-        } catch (Exception) {
+        } catch (Exception $e) {
             DB::rollBack();
             abort(500);
         }
@@ -52,6 +62,11 @@ class PostService
                 $tagIds = $data['tag_ids'];
                 unset($data['tag_ids']);
             }
+            if (isset($data['category_id'])) {
+                $categoryId = $data['category_id'];
+                unset($data['category_id']);
+            }
+
             if (isset($data['preview_image'])) {
                 $data['preview_image'] = Storage::disk('public')->put('/images', $data['preview_image']);
             }
@@ -64,12 +79,16 @@ class PostService
             if (isset($tagIds)) {
                 $post->tags()->sync($tagIds);
             }
+            if (isset($categoryId)) {
+                $post->categories()->sync($categoryId);
+            }
+
             DB::commit();
         } catch (Exception) {
             DB::rollBack();
             abort(500);
         }
 
-        return $post;
+       return $post;
     }
 }

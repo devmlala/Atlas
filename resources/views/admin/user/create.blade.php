@@ -7,7 +7,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Добавление пользователя</h1>
+                        <h1 class="m-0">Adicionar usuário</h1>
                     </div><!-- /.col -->
                 </div><!-- /.row -->
             </div><!-- /.container-fluid -->
@@ -23,37 +23,56 @@
                             @csrf
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите имя пользователя:</label>
+                                    <label>Digite o nome do usuário:</label>
                                     <input type="text" class="form-control" name="name"
-                                           placeholder="Имя пользователя">
+                                           placeholder="Nome do usuário">
                                     @error('name')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">Este campo é obrigatório</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите электронную почту пользователя:</label>
+                                    <label>Digite o e-mail do usuário:</label>
                                     <input type="text" class="form-control" name="email"
                                            placeholder="Email">
                                     @error('email')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">Este campo é obrigatório</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Введите роль пользователя:</label>
-                                    <select name="role" class="form-control">
-                                        <option value="administrator">Администратор</option>
-                                        <option value="reader">Читатель</option>
-                                    </select>
-                                    @error('role')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <label>Senha:</label>
+                                    <input type="password" class="form-control" name="password"
+                                           placeholder="Senha">
+                                    @error('password')
+                                    <div class="text-danger">Este campo é obrigatório</div>
                                     @enderror
                                 </div>
                             </div>
-                            <input type="submit" class="btn btn-primary" value="Добавить">
+                            <div class="card-body pl-0">
+                                <div class="form-group">
+                                    <label>Digite a função do usuário:</label>
+                                    <select name="role" class="form-control">
+                                        <option value="administrator">Administrador</option>
+                                        <option value="reader">Leitor</option>
+                                    </select>
+                                    @error('role')
+                                    <div class="text-danger">Este campo é obrigatório</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="card-body pl-0">
+                                <div class="form-group">
+                                    <label>Biografia (Opcional):</label>
+                                    <textarea class="form-control" name="bio" placeholder="Breve descrição do perfil"></textarea>
+                                    @error('bio')
+                                    <div class="text-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <input type="submit" class="btn btn-primary" value="Adicionar">
                         </form>
                     </div>
                 </row>

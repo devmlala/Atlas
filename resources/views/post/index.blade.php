@@ -1,10 +1,9 @@
-@extends('layouts.wrapper', ['title' => 'My personal blog'])
+@extends('layouts.wrapper', ['title' => 'Atlas'])
 
 @section('content')
-    <div class="container-lg">
+<div class="container-lg">
 
-        @include('post.index.latest_posts')
-        @include('post.index.liked_posts')
+    @include('post.index.latest_posts')
+    @include('post.index.liked_posts')
 
-    </div>
 @endsection

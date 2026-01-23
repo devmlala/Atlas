@@ -11,7 +11,6 @@ class IndexController extends Controller
     public function __invoke(ViewFactory $view_factory)
     {
         $tags = Tag::all();
-
-        return $view_factory->make('admin.tag.index', ['tags' => $tags]);
+        return $view_factory->make('admin.tag.index', compact('tags'));
     }
 }

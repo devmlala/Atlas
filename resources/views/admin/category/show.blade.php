@@ -30,7 +30,7 @@
                                             <td>{{ $category->id }}</td>
                                         </tr>
                                         <tr>
-                                            <td>Название</td>
+                                            <td>Nome</td>
                                             <td>{{ $category->title }}</td>
                                         </tr>
                                     </tbody>

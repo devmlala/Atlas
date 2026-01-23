@@ -10,6 +10,6 @@ class ShowController extends Controller
 {
     public function __invoke(Tag $tag, ViewFactory $view_factory)
     {
-        return $view_factory->make('admin.tag.show', ['tag' => $tag]);
+        return $view_factory->make('admin.tag.show', compact('tag'));
     }
 }

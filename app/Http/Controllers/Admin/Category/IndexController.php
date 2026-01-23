@@ -11,7 +11,6 @@ class IndexController extends Controller
     public function __invoke(ViewFactory $view_factory)
     {
         $categories = Category::all();
-
-        return $view_factory->make('admin.category.index', ['categories' => $categories]);
+        return $view_factory->make('admin.category.index', compact('categories'));
     }
 }

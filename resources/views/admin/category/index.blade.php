@@ -1,4 +1,4 @@
-@extends('layouts.wrapper-admin', ['title' => 'Category'])
+@extends('layouts.wrapper-admin', ['title' => 'Categorias'])
 
 @section('content')
     <div class="content-wrapper">
@@ -7,7 +7,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Categories</h1>
+                        <h1 class="m-0">Categorias</h1>
                     </div><!-- /.col -->
                 </div><!-- /.row -->
             </div><!-- /.container-fluid -->
@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-1 mb-3">
-                        <a href="{{ route('admin.category.create') }}" class="btn btn-primary">Добавить</a>
+                        <a href="{{ route('admin.category.create') }}" class="btn btn-primary">Adicionar</a>
                     </div>
                 </div>
                 <!-- /.row -->
@@ -32,10 +32,10 @@
                                     <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Название</th>
-                                        <th>Просмотр</th>
-                                        <th>Обновление</th>
-                                        <th>Удаление</th>
+                                        <th>Nome</th>
+                                        <th>Visualizar</th>
+                                        <th>Editar</th>
+                                        <th>Excluir</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -44,13 +44,13 @@
                                             <td>{{ $category->id }}</td>
                                             <td>{{ $category->title }}</td>
                                             <td><a href="{{ route('admin.category.show', $category->id) }}"><i class="far fa-eye"></i></a></td>
-                                            <td><a href="{{ route('admin.category.edit', $category->id) }}" class="text-success"><i class="fas fa-edit"></i></a></td>
+                                            <td><a href="{{ route('admin.category.edit', $category->id) }}" class="text-success" onclick="return confirm('Você tem certeza que deseja editar esta categoria?')"><i class="fas fa-edit"></i></a></td>
                                             <td>
                                                 <form action="{{ route('admin.category.delete', $category->id)}}"
                                                       method="post">
                                                     @csrf
                                                     @method('delete')
-                                                    <button type="submit" class="border-0 bg-transparent">
+                                                    <button type="submit" class="border-0 bg-transparent" onclick="return confirm('Você tem certeza que deseja excluir esta categoria?')">
                                                         <i class="far fa-trash-alt text-danger"></i>
                                                     </button>
                                                 </form>
