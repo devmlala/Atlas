@@ -6795,16 +6795,16 @@
         },
         {
             "name": "gomzyakov/code-style",
-            "version": "v2.2.0",
+            "version": "v2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gomzyakov/code-style.git",
-                "reference": "61f3ff800117411509ba48518b587d5b59d0a0e2"
+                "reference": "784d0f9ab5006a40625335248acd6a8c431fb96e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gomzyakov/code-style/zipball/61f3ff800117411509ba48518b587d5b59d0a0e2",
-                "reference": "61f3ff800117411509ba48518b587d5b59d0a0e2",
+                "url": "https://api.github.com/repos/gomzyakov/code-style/zipball/784d0f9ab5006a40625335248acd6a8c431fb96e",
+                "reference": "784d0f9ab5006a40625335248acd6a8c431fb96e",
                 "shasum": ""
             },
             "require": {
@@ -6842,9 +6842,9 @@
             ],
             "support": {
                 "issues": "https://github.com/gomzyakov/code-style/issues",
-                "source": "https://github.com/gomzyakov/code-style/tree/v2.2.0"
+                "source": "https://github.com/gomzyakov/code-style/tree/v2.3.0"
             },
-            "time": "2025-11-16T07:41:03+00:00"
+            "time": "2026-01-28T03:53:42+00:00"
         },
         {
             "name": "hamcrest/hamcrest-php",
@@ -10188,5 +10188,5 @@
         "ext-gd": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }
